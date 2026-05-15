@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レイクス大抽選会</title>
+    <style>
+        body { text-align: center; font-family: sans-serif; background-color: #333; color: white; padding-top: 50px; }
+        .container { background: white; color: #333; border-radius: 20px; padding: 30px; display: inline-block; width: 90%; max-width: 500px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        
+        /* 画像を表示するエリア */
+        #prize-image { width: 100%; max-width: 300px; height: auto; margin: 20px auto; display: none; border-radius: 10px; }
+        
+        #result-text { font-size: 32px; font-weight: bold; margin: 20px 0; min-height: 40px; }
+        
+        button { 
+            background-color: #ff9800; border: none; color: white; padding: 20px 40px; 
+            font-size: 24px; border-radius: 50px; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 5px #e68a00; width: 80%;
+        }
+        button:active { transform: translateY(3px); box-shadow: none; }
+        button:disabled { background-color: #ccc; box-shadow: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>レイクス大抽選会！</h1>
+
+    <!-- 結果画像が表示される場所 -->
+    <img id="prize-image" src="" alt="結果画像">
+    
+    <!-- 結果の文字が表示される場所 -->
+    <div id="result-text">？？？</div>
+
+    <button id="draw-btn" onclick="drawKuji()">抽選スタート！</button>
+</div>
+
+<script>
+    function drawKuji() {
+        const btn = document.getElementById('draw-btn');
+        const img = document.getElementById('prize-image');
+        const txt = document.getElementById('result-text');
+
+        // --- 🌟【確率の設定】ここで当たりやすさを変えられます 🌟 ---
+        const prob1 = 1;  // 1等が当たる確率 (5%)
+        const prob2 = 4; // 2等が当たる確率 (20%)
+        // 残りの 75% が参加賞になります
+
+        // 演出：ボタンを無効化して「抽選中」にする
+        btn.disabled = true;
+        txt.innerText = "抽選中...";
+        img.style.display = "none";
+
+        // 0.8秒後に結果を表示（ドキドキ感の演出）
+        setTimeout(() => {
+            const rand = Math.random() * 100; // 0〜100の数字をランダムに作成
+            
+            let resultTxt = "";
+            let imgSrc = "";
+
+            if (rand < prob1) {
+                // 1等の場合
+                
+                imgSrc = "1等.png"; // 🌟用意した画像ファイル名
+            } else if (rand < (prob1 + prob2)) {
+                // 2等の場合
+                imgSrc = "2等.png"; // 🌟用意した画像ファイル名
+            } else {
+                // 参加賞の場合
+                imgSrc = "3等.png"; // 🌟用意した画像ファイル名
+            }
+
+            // 画面を更新
+            txt.innerText = resultTxt;
+            img.src = imgSrc;
+            img.style.display = "block";
+            
+           
+        }, 800);
+    }
+</script>
+
+</body>
+</html>
